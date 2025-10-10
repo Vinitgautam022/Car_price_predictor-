@@ -1,0 +1,185 @@
+/* ============================
+   NEON CAR PREDICTOR THEME (FULL BACKGROUND FIXED)
+=============================*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  background: #000;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================
+   FULL BACKGROUND GIF
+=======================*/
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url("../images/car.gif") no-repeat center center / cover;
+  z-index: -10; /* behind everything */
+  opacity: 0.7; /* adjust brightness */
+}
+
+/* optional dark overlay for clarity */
+.background-animation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: -1;
+}
+
+/* =======================
+   HEADER SECTION
+=======================*/
+.hero {
+  text-align: center;
+  padding: 60px 0 20px;
+  z-index: 2;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  text-shadow: 0 0 30px #00ffff, 0 0 10px #00e6e6;
+  animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.hero p {
+  color: #ccc;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 10px #00ffff; }
+  to { text-shadow: 0 0 30px #00ffff, 0 0 20px #00e6e6; }
+}
+
+/* =======================
+   GLASS FORM BOX
+=======================*/
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 150px);
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.glass-box {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 30px 40px;
+  border-radius: 20px;
+  width: 420px;
+  box-shadow: 0 0 25px rgba(0,255,255,0.3);
+  animation: floatUp 1.2s ease-in-out;
+  transition: all 0.3s ease;
+}
+
+.glass-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px rgba(0,255,255,0.6);
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* INPUTS */
+label {
+  font-weight: 600;
+  margin-top: 12px;
+  display: block;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 15px #00ffff;
+  background: rgba(255,255,255,0.15);
+}
+
+/* BUTTON */
+.btn-glow {
+  width: 100%;
+  background: linear-gradient(90deg, #00ffff, #00e6e6);
+  color: #000;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.btn-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00ffff;
+}
+
+/* RESULT DISPLAY */
+.result {
+  font-size: 1.6rem;
+  margin-top: 20px;
+  text-shadow: 0 0 15px #00ffff;
+  display: inline-block;
+  animation: fadeIn 1s ease-in;
+}
+
+/* LOADER */
+.loader {
+  border: 5px solid rgba(255,255,255,0.2);
+  border-top: 5px solid #00ffff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 20px auto;
+  display: none;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* FOOTER */
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #bbb;
+  z-index: 2;
+  position: relative;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
