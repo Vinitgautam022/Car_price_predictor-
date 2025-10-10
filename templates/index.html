@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Price Predictor</title>
+
+    <!-- Google Fonts + Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- FULLSCREEN GIF BACKGROUND -->
+    <div class="background-animation"></div>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>🚗 Car Price Predictor</h1>
+        <p>Get your car's resale price instantly using AI</p>
+    </div>
+
+    <!-- MAIN FORM SECTION -->
+    <div class="container">
+        <div class="glass-box">
+            <h4 style="text-align:center; margin-bottom:20px;">Predict your car’s resale price below</h4>
+
+            <form method="post" accept-charset="utf-8" name="Modelform">
+                
+                <!-- Company -->
+                <label>Select the Company:</label>
+                <select class="form-control" id="company" name="company" required
+                        onchange="load_car_models(this.id,'car_models')">
+                    {% for company in companies %}
+                        <option value="{{ company }}">{{ company }}</option>
+                    {% endfor %}
+                </select>
+
+                <!-- Model -->
+                <label>Select the Model:</label>
+                <select class="form-control" id="car_models" name="car_models" required></select>
+
+                <!-- Year -->
+                <label>Select Year of Purchase:</label>
+                <select class="form-control" id="year" name="year" required>
+                    {% for year in years %}
+                        <option value="{{ year }}">{{ year }}</option>
+                    {% endfor %}
+                </select>
+
+                <!-- Fuel Type -->
+                <label>Select Fuel Type:</label>
+                <select class="form-control" id="fuel_type" name="fuel_type" required>
+                    {% for fuel in fuel_types %}
+                        <option value="{{ fuel }}">{{ fuel }}</option>
+                    {% endfor %}
+                </select>
+
+                <!-- Kilometers Driven -->
+                <label>Enter Kilometres Driven:</label>
+                <input type="text" class="form-control" id="kilo_driven" name="kilo_driven" placeholder="e.g. 45000">
+
+                <!-- Predict Button -->
+                <button type="button" class="btn-glow" onclick="send_data()">Predict Price</button>
+            </form>
+
+            <!-- Loader + Result -->
+            <div id="loader" class="loader"></div>
+            <div id="prediction" class="result"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ using Flask & Machine Learning</p>
+    </footer>
+
+    <!-- JS SCRIPT FOR FLASK -->
+    <script>
+        function load_car_models(company_id, car_model_id) {
+            var company = document.getElementById(company_id);
+            var car_model = document.getElementById(car_model_id);
+            car_model.value = "";
+            car_model.innerHTML = "";
+            {% for company in companies %}
+                if (company.value === "{{ company }}") {
+                    {% for model in car_models %}
+                        {% if company in model %}
+                            var newOption = document.createElement("option");
+                            newOption.value = "{{ model }}";
+                            newOption.innerHTML = "{{ model }}";
+                            car_model.options.add(newOption);
+                        {% endif %}
+                    {% endfor %}
+                }
+            {% endfor %}
+        }
+
+        // Prevent form default submission
+        function form_handler(event) {
+          event.preventDefault();
+        }
+
+        function send_data() {
+          document.querySelector('form').addEventListener("submit", form_handler);
+          const fd = new FormData(document.querySelector('form'));
+          const xhr = new XMLHttpRequest();
+
+          const loader = document.getElementById('loader');
+          const prediction = document.getElementById('prediction');
+
+          loader.style.display = "block";
+          prediction.innerHTML = "";
+
+          xhr.open('POST', '/predict', true);
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+              loader.style.display = "none";
+              const price = parseFloat(xhr.responseText);
+              animatePrice(price);
+            }
+          };
+          xhr.send(fd);
+        }
+
+        // Animate the price like a speedometer
+        function animatePrice(finalValue) {
+          const prediction = document.getElementById('prediction');
+          let current = 0;
+          const increment = finalValue / 100;
+          const interval = setInterval(() => {
+            current += increment;
+            prediction.innerHTML = `Predicted Price: ₹${Math.round(current).toLocaleString()}`;
+            if (current >= finalValue) {
+              clearInterval(interval);
+              prediction.innerHTML = `Predicted Price: ₹${finalValue.toLocaleString()}`;
+            }
+          }, 15);
+        }
+    </script>
+
+    <!-- JS Libraries -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+</body>
+</html>
